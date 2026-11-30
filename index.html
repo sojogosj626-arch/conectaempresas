@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <title>Conecta Empresas | Encontre marcas e serviços</title>
+  <meta name="description" content="Conheça empresas, marcas e profissionais em um só lugar.">
+  <style>
+    :root {
+      --bg: #0c0c0d;
+      --panel: #151516;
+      --panel-2: #1c1c1e;
+      --gold: #d6b56d;
+      --gold-light: #f1d99c;
+      --text: #f6f3ec;
+      --muted: #aaa6a0;
+      --line: rgba(214,181,109,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(12,12,13,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 74px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:.11em; font-size: .95rem; }
+    .brand-mark {
+      width:35px; height:35px; display:grid; place-items:center; border:1px solid var(--gold);
+      color:var(--gold); border-radius:10px; font-family:Georgia,serif; font-size:1.15rem;
+    }
+    .brand span:last-child { color:var(--gold); }
+    nav { display:flex; align-items:center; gap:25px; color:#d5d0c6; font-size:.92rem; }
+    nav a:hover { color:var(--gold-light); }
+    .nav-cta, .button {
+      display:inline-flex; justify-content:center; align-items:center; gap:8px;
+      padding:11px 17px; border-radius:999px; background:var(--gold); color:#17130b;
+      font-weight:750; border:1px solid var(--gold); transition:.2s;
+    }
+    .nav-cta:hover, .button:hover { background:var(--gold-light); transform:translateY(-1px); }
+    .hero { padding:86px 0 68px; position:relative; overflow:hidden; }
+    .hero:before {
+      content:""; position:absolute; width:480px; height:480px; border-radius:50%;
+      background:rgba(214,181,109,.08); filter:blur(80px); right:-120px; top:-170px; pointer-events:none;
+    }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.73rem; font-weight:800; }
+    h1 { font-family:Georgia, "Times New Roman", serif; font-weight:500; font-size:clamp(2.8rem,7vw,5.7rem); line-height:1.02; letter-spacing:-.04em; max-width:780px; margin:18px 0; }
+    h1 em { color:var(--gold); font-style:normal; }
+    .hero p { max-width:590px; color:var(--muted); font-size:1.08rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:28px; }
+    .button.secondary { background:transparent; color:var(--text); border-color:rgba(255,255,255,.2); }
+    .button.secondary:hover { border-color:var(--gold); color:var(--gold-light); }
+    .hero-note { margin-top:32px; color:#807b73; font-size:.83rem; }
+    .section { padding:62px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:25px; }
+    h2 { font-family:Georgia,serif; font-size:clamp(2rem,4vw,3rem); font-weight:500; margin:7px 0 0; }
+    .section-head p { color:var(--muted); margin:0; max-width:390px; }
+    .category-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .category {
+      background:linear-gradient(145deg,#1a1a1b,#111112); border:1px solid var(--line);
+      border-radius:16px; padding:22px; min-height:142px; cursor:pointer; text-align:left; color:var(--text);
+      transition:.2s;
+    }
+    .category:hover, .category.active { border-color:var(--gold); transform:translateY(-3px); background:#211e17; }
+    .category .symbol { font-size:1.5rem; display:block; margin-bottom:14px; }
+    .category strong { display:block; font-size:1rem; }
+    .category small { color:var(--muted); }
+    .directory { background:#111112; border-top:1px solid rgba(255,255,255,.05); border-bottom:1px solid rgba(255,255,255,.05); }
+    .tools { display:flex; gap:12px; flex-wrap:wrap; margin:24px 0; }
+    .search { flex:1 1 240px; position:relative; }
+    .search input {
+      width:100%; padding:14px 16px 14px 44px; border-radius:12px; border:1px solid #34312b;
+      background:#19191a; color:var(--text); outline:none;
+    }
+    .search input:focus { border-color:var(--gold); }
+    .search span { position:absolute; left:15px; top:12px; color:var(--gold); }
+    .filter {
+      padding:12px 16px; border:1px solid #34312b; border-radius:12px; color:var(--text);
+      background:#19191a; cursor:pointer;
+    }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card {
+      background:var(--panel); border:1px solid rgba(255,255,255,.08); border-radius:17px;
+      overflow:hidden; transition:.2s;
+    }
+    .card:hover { transform:translateY(-3px); border-color:var(--line); }
+    .card-top {
+      height:130px; display:grid; place-items:center; position:relative;
+      background:radial-gradient(circle at 50% 40%,rgba(214,181,109,.19),transparent 60%),linear-gradient(135deg,#24211a,#151516);
+    }
+    .card-icon { font-size:2.7rem; filter:grayscale(.15); }
+    .tag { position:absolute; top:13px; left:13px; padding:5px 9px; border-radius:99px; background:rgba(214,181,109,.13); color:var(--gold-light); font-size:.7rem; }
+    .card-body { padding:19px; }
+    .card-body h3 { margin:0 0 6px; font-size:1.1rem; }
+    .card-body p { margin:0 0 17px; color:var(--muted); font-size:.9rem; min-height:44px; }
+    .card-foot { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .card-foot small { color:#8f8a81; }
+    .card-link { color:var(--gold); font-weight:750; font-size:.87rem; }
+    .empty { display:none; padding:25px; color:var(--muted); text-align:center; border:1px dashed #494235; border-radius:14px; }
+    .join {
+      margin:66px 0; padding:34px; border:1px solid var(--line); border-radius:22px;
+      background:radial-gradient(circle at 100% 0%,rgba(214,181,109,.12),transparent 45%),#151516;
+      display:flex; justify-content:space-between; align-items:center; gap:25px;
+    }
+    .join h2 { font-size:2.2rem; }
+    .join p { color:var(--muted); max-width:570px; margin-bottom:0; }
+    footer { border-top:1px solid var(--line); padding:27px 0; color:#89847b; font-size:.85rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media (max-width:800px) {
+      nav a:not(.nav-cta) { display:none; }
+      .category-grid { grid-template-columns:repeat(2,1fr); }
+      .cards { grid-template-columns:repeat(2,1fr); }
+      .section-head { align-items:start; flex-direction:column; }
+      .join { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width:520px) {
+      .wrap { width:min(100% - 28px,1120px); }
+      .nav { min-height:66px; }
+      .brand { font-size:.8rem; }
+      .nav-cta { padding:9px 12px; font-size:.8rem; }
+      .hero { padding:65px 0 50px; }
+      .cards { grid-template-columns:1fr; }
+      .category { min-height:125px; padding:17px; }
+      .section { padding:48px 0; }
+      .join { padding:24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Conecta Empresas início">
+        <span class="brand-mark">C</span><span>CONECTA <span>EMPRESAS</span></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#categorias">Categorias</a>
+        <a href="#empresas">Empresas</a>
+        <a href="#divulgue">Divulgue sua marca</a>
+        <a class="nav-cta" href="https://wa.me/5585991175247" target="_blank" rel="noopener">Fale conosco ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="eyebrow">Conexões que movimentam negócios</div>
+        <h1>Grandes ideias merecem <em>ser encontradas.</em></h1>
+        <p>Um espaço para descobrir marcas, lojas e profissionais. Encontre serviços, conheça empresas e entre em contato com quem faz acontecer.</p>
+        <div class="hero-actions">
+          <a class="button" href="#empresas">Explorar empresas <span>→</span></a>
+          <a class="button secondary" href="#divulgue">Quero divulgar meu negócio</a>
+        </div>
+        <div class="hero-note">MARCAS • SERVIÇOS • CRIATIVIDADE • OPORTUNIDADES</div>
+      </div>
+    </section>
+
+    <section class="section" id="categorias">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Explore por segmento</div><h2>O que você procura?</h2></div>
+          <p>Escolha uma categoria para encontrar empresas e profissionais.</p>
+        </div>
+        <div class="category-grid">
+          <button class="category" data-filter="Perfumes e beleza"><span class="symbol">✦</span><strong>Perfumes e beleza</strong><small>Marcas e cosméticos</small></button>
+          <button class="category" data-filter="Barbearias"><span class="symbol">✂</span><strong>Barbearias</strong><small>Estilo e cuidados</small></button>
+          <button class="category" data-filter="Designers"><span class="symbol">◈</span><strong>Designers</strong><small>Criação e identidade visual</small></button>
+          <button class="category" data-filter="Lojas e marcas"><span class="symbol">◇</span><strong>Lojas e marcas</strong><small>Produtos e novidades</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section directory" id="empresas">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Vitrine de negócios</div><h2>Conheça as empresas</h2></div>
+          <p>Pesquise pelo nome ou filtre por categoria.</p>
+        </div>
+        <div class="tools">
+          <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar empresa ou serviço..." aria-label="Buscar empresa ou serviço"></label>
+          <select class="filter" id="categoryFilter" aria-label="Filtrar por categoria">
+            <option value="Todas">Todas as categorias</option>
+            <option>Perfumes e beleza</option>
+            <option>Barbearias</option>
+            <option>Designers</option>
+            <option>Lojas e marcas</option>
+          </select>
+        </div>
+        <div class="cards" id="companyGrid">
+          <article class="card" data-category="Perfumes e beleza" data-name="Sua perfumaria">
+            <div class="card-top"><span class="tag">Perfumes e beleza</span><span class="card-icon">✦</span></div>
+            <div class="card-body"><h3>Sua perfumaria</h3><p>Adicione aqui uma descrição da marca, dos produtos e dos diferenciais.</p><div class="card-foot"><small>Espaço demonstrativo</small><a class="card-link" href="https://wa.me/5585991175247" target="_blank" rel="noopener">Saiba mais ↗</a></div></div>
+          </article>
+          <article class="card" data-category="Barbearias" data-name="Sua barbearia">
+            <div class="card-top"><span class="tag">Barbearias</span><span class="card-icon">✂</span></div>
+            <div class="card-body"><h3>Sua barbearia</h3><p>Apresente os serviços, horários de atendimento e localização.</p><div class="card-foot"><small>Espaço demonstrativo</small><a class="card-link" href="https://wa.me/5585991175247" target="_blank" rel="noopener">Agendar ↗</a></div></div>
+          </article>
+          <article class="card" data-category="Designers" data-name="Seu estúdio criativo">
+            <div class="card-top"><span class="tag">Designers</span><span class="card-icon">◈</span></div>
+            <div class="card-body"><h3>Seu estúdio criativo</h3><p>Mostre seu portfólio, seus projetos e como contratar seus serviços.</p><div class="card-foot"><small>Espaço demonstrativo</small><a class="card-link" href="https://wa.me/5585991175247" target="_blank" rel="noopener">Ver trabalhos ↗</a></div></div>
+          </article>
+          <article class="card" data-category="Lojas e marcas" data-name="Sua loja">
+            <div class="card-top"><span class="tag">Lojas e marcas</span><span class="card-icon">◇</span></div>
+            <div class="card-body"><h3>Sua loja</h3><p>Divulgue seus produtos, novidades, promoções e canais de atendimento.</p><div class="card-foot"><small>Espaço demonstrativo</small><a class="card-link" href="https://wa.me/5585991175247" target="_blank" rel="noopener">Conhecer ↗</a></div></div>
+          </article>
+          <article class="card" data-category="Lojas e marcas" data-name="Sua marca">
+            <div class="card-top"><span class="tag">Lojas e marcas</span><span class="card-icon">✧</span></div>
+            <div class="card-body"><h3>Sua marca</h3><p>Conte a história da empresa e destaque o que torna seu negócio especial.</p><div class="card-foot"><small>Espaço demonstrativo</small><a class="card-link" href="https://wa.me/5585991175247" target="_blank" rel="noopener">Saiba mais ↗</a></div></div>
+          </article>
+          <article class="card" data-category="Perfumes e beleza" data-name="Seu espaço de beleza">
+            <div class="card-top"><span class="tag">Perfumes e beleza</span><span class="card-icon">❋</span></div>
+            <div class="card-body"><h3>Seu espaço de beleza</h3><p>Inclua serviços, catálogo, redes sociais e informações de contato.</p><div class="card-foot"><small>Espaço demonstrativo</small><a class="card-link" href="https://wa.me/5585991175247" target="_blank" rel="noopener">Entrar em contato ↗</a></div></div>
+          </article>
+        </div>
+        <div class="empty" id="emptyState">Nenhuma empresa encontrada. Tente outro termo ou categoria.</div>
+
+        <div class="join" id="divulgue">
+          <div><div class="eyebrow">Faça parte da vitrine</div><h2>Sua empresa merece destaque.</h2><p>Quer divulgar sua marca no Conecta Empresas? Fale conosco e envie o nome do negócio, uma descrição, a categoria e seus contatos.</p></div>
+          <a class="button" href="https://wa.me/5585991175247?text=Ol%C3%A1!%20Quero%20divulgar%20minha%20empresa%20no%20Conecta%20Empresas." target="_blank" rel="noopener">Cadastrar minha empresa ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Conecta Empresas. Todos os direitos reservados.</span>
+      <span>Conectando pessoas a bons negócios.</span>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const cards = [...document.querySelectorAll('.card')];
+    const emptyState = document.getElementById('emptyState');
+
+    function filterCards() {
+      const term = searchInput.value.trim().toLocaleLowerCase('pt-BR');
+      const category = categoryFilter.value;
+      let visible = 0;
+      cards.forEach(card => {
+        const matchesText = (card.dataset.name + ' ' + card.innerText).toLocaleLowerCase('pt-BR').includes(term);
+        const matchesCategory = category === 'Todas' || card.dataset.category === category;
+        const show = matchesText && matchesCategory;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      emptyState.style.display = visible ? 'none' : 'block';
+    }
+    searchInput.addEventListener('input', filterCards);
+    categoryFilter.addEventListener('change', filterCards);
+    document.querySelectorAll('.category').forEach(button => {
+      button.addEventListener('click', () => {
+        categoryFilter.value = button.dataset.filter;
+        document.querySelectorAll('.category').forEach(item => item.classList.toggle('active', item === button));
+        filterCards();
+        document.getElementById('empresas').scrollIntoView({behavior:'smooth'});
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
