@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head> <script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101010">
@@ -16,7 +16,43 @@
       --text: #f6f3ec;
       --muted: #aaa6a0;
       --line: rgba(214,181,109,.22);
-    }
+    } :root[data-theme="light"] {
+  --bg: #faf7f0;
+  --panel: #ffffff;
+  --panel-2: #f3ede0;
+  --gold: #b8892e;
+  --gold-light: #8a6414;
+  --text: #1a1a1a;
+  --muted: #6b665c;
+  --line: rgba(184,137,46,.35);
+}
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  margin-right: 8px;
+} :root[data-theme="light"] header {
+  background: rgba(250,247,240,.88);
+} :root[data-theme="light"] {
+  --bg: #faf7f0;
+  --panel: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b665c;
+  --line: rgba(184,137,46,.35);
+}
+:root[data-theme="light"] nav { color: #3a362e; }
+:root[data-theme="light"] .filter,
+:root[data-theme="light"] .search input,
+:root[data-theme="light"] .directory,
+:root[data-theme="light"] .category {
+  background: #ffffff;
+  border-color: rgba(184,137,46,.35);
+}
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
@@ -261,6 +297,30 @@
       });
     });
     document.getElementById('year').textContent = new Date().getFullYear();
+  </script> <script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.createElement('button');
+  btn.className = 'theme-toggle';
+  btn.setAttribute('aria-label', 'Alternar tema');
+  var host = document.querySelector('header nav') || document.querySelector('header');
+  host.appendChild(btn);
+
+  var saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+
+  function icon() {
+    btn.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀️';
+  }
+  icon();
+
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    icon();
+  });
+})();
   </script>
 </body>
 </html>
